@@ -1,0 +1,29 @@
+Date,Account Code,Account Name,Type,Memo,Debit,Credit
+2026-04-01,1000,Cash and Bank,Asset,Opening capital injection,500000,0
+2026-04-01,3000,Share Capital,Equity,Opening capital injection,0,500000
+2026-04-05,4000,Sales Revenue,Revenue,Invoice INV-001,0,120000
+2026-04-05,1100,Accounts Receivable,Asset,Invoice INV-001,120000,0
+2026-04-10,5000,Salaries Expense,Expense,April payroll,80000,0
+2026-04-10,1000,Cash and Bank,Asset,April payroll,0,80000
+2026-04-15,2000,Accounts Payable,Liability,Purchase PO-009,0,45000
+2026-04-15,5100,Office Supplies Expense,Expense,Purchase PO-009,45000,0
+2026-04-20,5100,Office Supplies Expense,Expense,Monthly office supplies,12000,0
+2026-04-20,1000,Cash and Bank,Asset,Monthly office supplies,0,12000
+2026-05-02,4000,Sales Revenue,Revenue,Invoice INV-014,0,95000
+2026-05-02,1100,Accounts Receivable,Asset,Invoice INV-014,95000,0
+2026-05-05,1000,Cash and Bank,Asset,Client payment received,95000,0
+2026-05-05,1100,Accounts Receivable,Asset,Client payment received,0,95000
+2026-05-10,5000,Salaries Expense,Expense,May payroll,85000,0
+2026-05-10,1000,Cash and Bank,Asset,May payroll,0,85000
+2026-05-18,5200,Travel Expense,Expense,Team travel - client visit,30000,0
+2026-05-18,1000,Cash and Bank,Asset,Team travel - client visit,0,30000
+2026-05-25,2000,Accounts Payable,Liability,Paid supplier PO-009,45000,0
+2026-05-25,1000,Cash and Bank,Asset,Paid supplier PO-009,0,45000
+2026-06-01,4000,Sales Revenue,Revenue,Invoice INV-022,0,140000
+2026-06-01,1100,Accounts Receivable,Asset,Invoice INV-022,140000,0
+2026-06-05,5200,Travel Expense,Expense,Conference tickets,18000,0
+2026-06-05,1000,Cash and Bank,Asset,Conference tickets,0,18000
+2026-06-10,5000,Salaries Expense,Expense,June payroll,90000,0
+2026-06-10,1000,Cash and Bank,Asset,June payroll,0,90000
+2026-06-20,1000,Cash and Bank,Asset,Bank loan received,200000,0
+2026-06-20,2100,Bank Loan,Liability,Bank loan received,0,200000

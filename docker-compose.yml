@@ -1,0 +1,13 @@
+services:
+  fin-agent:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ledger-data:/data
+    environment:
+      FIN_AGENT_API_KEY: ${FIN_AGENT_API_KEY:?set FIN_AGENT_API_KEY in .env}
+      MISTRAL_API_KEY: ${MISTRAL_API_KEY:-}
+
+volumes:
+  ledger-data:

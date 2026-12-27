@@ -1,0 +1,29 @@
+[project]
+name = "fin-agent"
+version = "0.2.0"
+description = "Bookkeeping ingestion + reporting agent with NL-to-SQL and Power BI/Tableau export"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0",
+    "openpyxl>=3.1",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "python-multipart>=0.0.9",
+    "beancount>=2.7",
+]
+
+[project.optional-dependencies]
+# Battle-tested NL-to-SQL RAG engine (vanna + chromadb + official mistral client)
+ai = [
+    "vanna>=0.7",
+    "chromadb>=0.5",
+    "mistralai>=1.0,<2",
+]
+dev = ["httpx>=0.27"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["fin_agent"]

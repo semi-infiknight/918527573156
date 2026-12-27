@@ -1,0 +1,27 @@
+[
+  {
+    "term": "net profit",
+    "description": "Net profit = -(Revenue net) - (Expense net) over a period. Revenue carries credit balances, expenses debit.",
+    "example_sql": "SELECT -(SUM(CASE WHEN a.type='Revenue' THEN l.debit-l.credit ELSE 0 END)) - SUM(CASE WHEN a.type='Expense' THEN l.debit-l.credit ELSE 0 END) AS net_profit FROM journal_lines l JOIN accounts a ON a.code = l.account_code JOIN journal_entries e ON e.id = l.entry_id"
+  },
+  {
+    "term": "burn rate",
+    "description": "Average monthly expense outflow.",
+    "example_sql": "SELECT AVG(m.spend) AS burn_rate FROM (SELECT substr(e.entry_date,1,7) AS month, SUM(l.debit-l.credit) AS spend FROM journal_lines l JOIN accounts a ON a.code=l.account_code JOIN journal_entries e ON e.id=l.entry_id WHERE a.type='Expense' GROUP BY month) m"
+  },
+  {
+    "term": "receivables",
+    "description": "Open Accounts Receivable balance (asset, debit-normal).",
+    "example_sql": "SELECT SUM(l.debit-l.credit) AS receivables FROM journal_lines l JOIN accounts a ON a.code=l.account_code WHERE a.type='Asset' AND (a.name LIKE '%Receivable%' OR a.code LIKE '1100')"
+  },
+  {
+    "term": "payables",
+    "description": "Open Accounts Payable balance (liability, credit-normal).",
+    "example_sql": "SELECT -(SUM(l.debit-l.credit)) AS payables FROM journal_lines l JOIN accounts a ON a.code=l.account_code WHERE a.type='Liability' AND (a.name LIKE '%Payable%' OR a.code LIKE '2000')"
+  },
+  {
+    "term": "cash position",
+    "description": "Balance of cash and bank accounts.",
+    "example_sql": "SELECT SUM(l.debit-l.credit) AS cash_position FROM journal_lines l JOIN accounts a ON a.code=l.account_code WHERE a.type='Asset' AND (a.name LIKE '%Cash%' OR a.name LIKE '%Bank%')"
+  }
+]
