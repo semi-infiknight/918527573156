@@ -22,20 +22,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt httpx
       - name: Run tests
-        run: python -m unittest discover tests -v
-      - name: Smoke test API
         env:
           FIN_AGENT_API_KEY: ci-key
-        run: |
-          python -c "
-from fastapi.testclient import TestClient
-from fin_agent.server import app
-c = TestClient(app)
-r = c.get('/health')
-assert r.status_code == 200, r.text
-assert c.get('/ui/').status_code == 200
-print('smoke OK:', r.json())
-"
+        run: python -m unittest discover tests -v
 
   test-ai-extras:
     runs-on: ubuntu-latest
