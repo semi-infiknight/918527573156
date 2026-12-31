@@ -1,12 +1,20 @@
 # fin-agent — Bookkeeping Ingestion + Reporting Agent
 
-A prototype agent that ingests a company's raw bookkeeping data (CSV/Excel
-journal exports from QuickBooks, Zoho Books, Tally, etc.) into a normalized
-double-entry SQLite ledger, then lets business users:
+A self-hosted agent that ingests a company's raw bookkeeping data (CSV/Excel
+journal exports from QuickBooks, Zoho Books, Tally, etc.) into a validated
+double-entry ledger, then lets business users:
 
+- **Use a built-in web UI** — chat with your books from a browser (`/ui/`), no CLI needed
 - **Ask questions in plain English** (`ask "top 5 expense accounts"`)
 - **Generate standard reports** — trial balance, P&L, balance sheet, monthly summary, account ledger
+- **Save custom reports from a prompt** and re-run/export them anytime
 - **Export a clean flat dataset** that Power BI / Tableau can connect to directly
+
+Production features: API-key auth (timing-safe), per-key rate limiting,
+request-ID observability middleware, idempotent deduped ingestion,
+beancount-powered validation, Docker packaging, and CI on every push.
+
+[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 
 ## How it works
 
@@ -36,6 +44,17 @@ cp .env.example .env   # set FIN_AGENT_API_KEY
 docker compose up --build -d
 curl http://localhost:8000/health
 ```
+
+## Web UI (no CLI needed)
+
+Start the server, open `http://localhost:8000/`, and you get a chat + reports UI:
+
+- **Chat pane** — ask questions in plain English, answers render as tables with the SQL used
+- **Ingest** — upload CSV/Excel straight from the browser (re-uploads skip duplicates)
+- **Standard reports** — trial balance / P&L / balance sheet / monthly / unbalanced with date filters, one-click CSV
+- **Custom reports** — type a prompt, name it, save it, re-run it forever
+
+The UI asks for the API key once (stored in the browser only) — any business user can use it without training.
 
 ## REST API (prod surface)
 
