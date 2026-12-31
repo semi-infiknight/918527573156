@@ -1,8 +1,15 @@
 # fin-agent — Bookkeeping Ingestion + Reporting Agent
 
-A self-hosted agent that ingests a company's raw bookkeeping data (CSV/Excel
-journal exports from QuickBooks, Zoho Books, Tally, etc.) into a validated
-double-entry ledger, then lets business users:
+A self-hosted agent that ingests a company's raw bookkeeping data into a
+validated double-entry ledger, then lets business users:
+
+**Verified import formats**: QuickBooks, Xero, Zoho Books, Tally, Sage 50
+(UK), Wave — CSV, TSV, and Excel; US/UK/Indian date formats; ₹/$/€/£
+amounts, bracket negatives, Indian digit grouping. See the format corpus
+in `tests/test_formats.py`.
+
+Docs: [DEPLOYMENT.md](DEPLOYMENT.md) · [SECURITY.md](SECURITY.md) ·
+[CHANGELOG.md](CHANGELOG.md) · Apache-2.0 [LICENSE](LICENSE)
 
 - **Use a built-in web UI** — chat with your books from a browser (`/ui/`), no CLI needed
 - **Ask questions in plain English** (`ask "top 5 expense accounts"`)

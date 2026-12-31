@@ -17,7 +17,7 @@ from .security import RateLimiter, key_matches
 
 logger = logging.getLogger("fin_agent")
 
-app = FastAPI(title="fin-agent", version="0.3.0",
+app = FastAPI(title="fin-agent", version="0.4.0",
               description="Bookkeeping ingestion + reporting agent API")
 
 _api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
@@ -35,6 +35,11 @@ async def observability(request: Request, call_next):
                          request.method, request.url.path, rid)
         raise
     response.headers["X-Request-ID"] = rid
+    # Standard hardening headers
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "no-referrer")
+    response.headers.setdefault("Cache-Control", "no-store")
     logger.info("%s %s -> %s (%.1fms) [%s]", request.method, request.url.path,
                 response.status_code, (time.monotonic() - start) * 1000, rid)
     return response
@@ -185,10 +190,14 @@ def save_custom(name: str, body: dict, conn=Depends(get_conn)):
 
 
 @app.get("/accounts", dependencies=[Depends(require_key)])
-def accounts(conn=Depends(get_conn)):
+def accounts(limit: int = Query(100, ge=1, le=1000), offset: int = Query(0, ge=0),
+              conn=Depends(get_conn)):
     rows = conn.execute(
-        "SELECT code, name, type FROM accounts ORDER BY code").fetchall()
-    return {"rows": [dict(r) for r in rows]}
+        "SELECT code, name, type FROM accounts ORDER BY code "
+        "LIMIT ? OFFSET ?", (limit, offset)).fetchall()
+    total = conn.execute("SELECT COUNT(*) FROM accounts").fetchone()[0]
+    return {"rows": [dict(r) for r in rows], "total": total,
+            "limit": limit, "offset": offset}
 
 
 @app.get("/export/pack", dependencies=[Depends(require_key)])

@@ -24,6 +24,18 @@ CREATE TABLE IF NOT EXISTS journal_lines (
     credit REAL NOT NULL DEFAULT 0
 );
 
+-- Audit trail of every ingest run (who/what/when/outcome)
+CREATE TABLE IF NOT EXISTS ingest_runs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    source TEXT NOT NULL,
+    started_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    status TEXT NOT NULL CHECK (status IN ('ok','partial','failed')),
+    entries INTEGER DEFAULT 0,
+    lines INTEGER DEFAULT 0,
+    duplicates INTEGER DEFAULT 0,
+    error TEXT
+);
+
 -- Vanna-style memory of validated question->SQL pairs
 CREATE TABLE IF NOT EXISTS question_sql_pairs (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -62,8 +74,13 @@ ACCOUNT_TYPES = {
 
 
 def connect(db_path="finledger.db"):
-    conn = sqlite3.connect(db_path, check_same_thread=False)
+    conn = sqlite3.connect(db_path, check_same_thread=False, timeout=30)
     conn.row_factory = sqlite3.Row
+    # Prod-grade SQLite settings: WAL for concurrent readers + writer,
+    # busy timeout instead of immediate SQLITE_BUSY errors.
+    conn.execute("PRAGMA journal_mode=WAL")
+    conn.execute("PRAGMA busy_timeout=30000")
+    conn.execute("PRAGMA foreign_keys=ON")
     conn.executescript(SCHEMA)
     _migrate(conn)
     return conn

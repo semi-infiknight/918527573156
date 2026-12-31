@@ -25,6 +25,7 @@ Question: {question}
 SQL:"""
 
 MAX_FEW_SHOT = 5
+MAX_RESULT_ROWS = 1000
 
 
 def ask(conn, question):
@@ -46,6 +47,7 @@ def ask(conn, question):
         llm_used = True
     sql = sql.strip().rstrip(";")
     _validate_readonly(sql)
+    sql = _bound_result(sql)
     import pandas as pd
     df = pd.read_sql_query(sql, conn)
     if llm_used:
@@ -77,6 +79,15 @@ def run_custom_report(conn, name):
     import pandas as pd
     return row["question"], sql, pd.read_sql_query(sql, conn)
 
+
+
+def _bound_result(sql):
+    """Guard against unbounded result sets: append a LIMIT when the query
+    has none."""
+    import re as _re
+    if _re.search(r"\blimit\s+\d+\b", sql, _re.I):
+        return sql
+    return sql + f" LIMIT {MAX_RESULT_ROWS}"
 
 def _remember_pair(conn, question, sql):
     conn.execute("INSERT INTO question_sql_pairs (question, sql_text) VALUES (?,?)",
@@ -183,7 +194,7 @@ def _rule_sql(conn, question):
                 GROUP BY a.name ORDER BY amount DESC LIMIT {m.group(1)}"""
     m = re.search(r"balance (?:of|for) (.+)", q)
     if m:
-        acct = m.group(1).strip().strip("?\"'")
+        acct = m.group(1).strip().strip("?\"'").replace("'", "''")
         return f"""SELECT SUM(l.debit - l.credit) AS balance
                 FROM journal_lines l JOIN accounts a ON a.code = l.account_code
                 WHERE a.name LIKE '%{acct}%' OR a.code LIKE '%{acct}%'"""

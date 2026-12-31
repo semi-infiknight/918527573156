@@ -1,0 +1,11 @@
+Date	Ledger Account	Debit	Credit	Voucher Type
+01-04-26	Cash Account	1,00,000		Receipt
+01-04-26	Capital Account		1,00,000	Receipt
+05-04-26	Sales Account		25,000	Sales
+05-04-26	Sundry Debtors	25,000		Sales
+12-04-26	Rent Expense	18,000		Payment
+12-04-26	Cash Account		18,000	Payment
+20-04-26	Telephone Charges	2,400		Payment
+20-04-26	Cash Account		2,400	Payment
+25-04-26	Purchases Account	30,000		Purchase
+25-04-26	Sundry Creditors		30,000	Purchase

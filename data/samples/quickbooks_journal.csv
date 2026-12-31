@@ -1,0 +1,9 @@
+Date,Journal No.,Account,Debit,Credit,Description
+4/1/2026,JNL-001,Checking Account,"$1,250.00",,Opening funds transfer
+4/1/2026,JNL-001,Opening Balance Equity,,"$1,250.00",Opening funds transfer
+4/5/2026,JNL-002,Sales Revenue,,"$3,400.00",Invoice #1042 to Acme Corp
+4/5/2026,JNL-002,Accounts Receivable,"$3,400.00",,Invoice #1042 to Acme Corp
+4/12/2026,JNL-003,Payroll Expenses,"$2,100.50",,April payroll run
+4/12/2026,JNL-003,Checking Account,,"$2,100.50",April payroll run
+4/20/2026,JNL-004,Office Supplies,"$185.75",,Staples order
+4/20/2026,JNL-004,Accounts Payable,,"$185.75",Staples order

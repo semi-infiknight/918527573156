@@ -1,0 +1,9 @@
+Date,Description,AccountCode,AccountName,Amount,AccountType
+2026-04-02,Monthly subscription sale,400,Sales,1500.00,Revenue
+2026-04-02,Monthly subscription sale,110,Accounts Receivable,-1500.00,Asset
+2026-04-08,Rent payment,500,Rent Expense,2200.00,Expense
+2026-04-08,Rent payment,100,Bank Account,-2200.00,Asset
+2026-04-15,Bank charges,520,Bank Fees,35.00,Expense
+2026-04-15,Bank charges,100,Bank Account,-35.00,Asset
+2026-04-22,Sale to Beta Ltd,400,Sales,980.00,Revenue
+2026-04-22,Sale to Beta Ltd,110,Accounts Receivable,-980.00,Asset

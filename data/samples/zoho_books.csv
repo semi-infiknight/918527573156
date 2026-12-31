@@ -1,0 +1,9 @@
+Date,Account Name,Debit,Credit,Reference
+2026-04-03,Sales Account,,50000,INV-001
+2026-04-03,Sundry Debtors,50000,,INV-001
+2026-04-10,Salaries Expense,34000,,APR-PAYROLL
+2026-04-10,Bank Account,,34000,APR-PAYROLL
+2026-04-18,Purchases Account,12000,,PO-44
+2026-04-18,Sundry Creditors,,12000,PO-44
+2026-04-25,Electricity Charges,4500,,EB-BILL
+2026-04-25,Sundry Creditors,,4500,EB-BILL
